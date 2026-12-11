@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 
-<addon id="service.subtitles.napisy24pl.sc" name="Napisy24.pl (SC)" version="1.0.0" provider-name="CaTz, slawomirlewczyk">
+<addon id="service.subtitles.napisy24pl.sc" name="Napisy24.pl (SC)" version="1.0.1" provider-name="CaTz, slawomirlewczyk">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.beautifulsoup4" version="4.6.2"/>
@@ -19,7 +19,11 @@
             <icon>icon.png</icon>
             <clearlogo>logo.png</clearlogo>
         </assets>
-    <news>v1.0.0 - by slawomirlewczyk
+    <news>v1.0.1
+- Fix the search failing on missing translations
+- Fix an error when napisy24.pl refuses the download
+
+v1.0.0 - by slawomirlewczyk
 - Based on Napisy24.pl 3.0.7 by CaTz
 - Show the duration and FPS of every subtitle, and the difference from the playing video
 - Mark subtitles whose duration matches the playing video as synced</news></extension>

@@ -71,6 +71,7 @@ msgstr "Jesteś zalogowany pomyślnie"
 msgctxt "#32015"
 msgid "Check login credentials"
 msgstr "Sprawdź dane logowania"
+
 msgctxt "#32100"
 msgid "duration %s"
 msgstr "czas %s"

@@ -36,22 +36,30 @@ def format_difference(seconds):
     return "%s%d:%02d" % (sign, seconds // 60, seconds % 60)
 
 
+TEXTS = {32100: "duration %s", 32101: "(matches the video)", 32102: "(%s vs. the video)", 32103: "%s fps (video: %s)"}
+
+
+def text(string_id):
+    """Localized string; the English one if the translation could not be loaded."""
+    return __language__(string_id) or TEXTS[string_id]
+
+
 def describe(it, video_duration, video_fps=None):
     """Release name, then a line with the subtitles' duration (and difference from the video) and FPS."""
     details = []
     if it.get("duration"):
-        text = __language__(32100) % format_duration(it["duration"])
+        line = text(32100) % format_duration(it["duration"])
         if video_duration:
             difference = it["duration"] - video_duration
             if abs(difference) <= DURATION_TOLERANCE:
-                text += " " + __language__(32101)
+                line += " " + text(32101)
             else:
-                text += " " + __language__(32102) % format_difference(difference)
-        details.append(text)
+                line += " " + text(32102) % format_difference(difference)
+        details.append(line)
     if it.get("fps"):
         fps, video_fps = parse_fps(it["fps"]), parse_fps(video_fps)
         if fps and video_fps and abs(fps - video_fps) > FPS_TOLERANCE:
-            details.append(__language__(32103) % (it["fps"], "%g" % video_fps))
+            details.append(text(32103) % (it["fps"], "%g" % video_fps))
         else:
             details.append("%s fps" % it["fps"])
     if not details:
@@ -173,7 +181,7 @@ elif params['action'] == 'download':
 
     # # we can return more than one subtitle for multi CD versions, for now we are still working out how to handle
     # that in XBMC core
-    for sub in subs:
+    for sub in subs or []:  # None when napisy24.pl refused the download (e.g. not logged in)
         listitem = xbmcgui.ListItem(label=sub)
         xbmcplugin.addDirectoryItem(handle=int(sys.argv[1]), url=sub, listitem=listitem, isFolder=False)
 
