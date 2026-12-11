@@ -986,4 +986,9 @@
 		<value condition="!String.IsEmpty(Skin.String(sc_tmdb_key))">********</value>
 		<value>$LOCALIZE[231]</value>
 	</variable>
+	<variable name="SCSubtitlesVideoVar">
+		<!-- streams from add-ons have no useful file name (master.m3u8): show title, duration and FPS to compare with the subtitles -->
+		<value condition="!String.IsEmpty(VideoPlayer.Title)">$INFO[VideoPlayer.Title]$INFO[VideoPlayer.Year, (,)]$INFO[Player.Duration,  ·  ]$INFO[Player.Process(videofps),  ·  , fps]</value>
+		<value>$INFO[Player.Filename]$INFO[Player.Duration,  ·  ]$INFO[Player.Process(videofps),  ·  , fps]</value>
+	</variable>
 </includes>

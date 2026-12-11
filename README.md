@@ -127,6 +127,22 @@ też **Maksymalna liczba widżetów** (1–20).
 Logika widżetów jest w dodatku `script.sc.widgets` (instaluje się razem ze
 skórką). Lista widżetów: `userdata/addon_data/script.sc.widgets/widgets.json`.
 
+## Napisy z Napisy24.pl
+
+W repozytorium SC jest też **Napisy24.pl (SC)** (`service.subtitles.napisy24pl.sc`),
+kopia wtyczki Napisy24.pl 3.0.7 autorstwa CaTz. Pod nazwą wydania pokazuje czas
+trwania i FPS wideo, do którego dopasowano napisy, oraz różnicę względem
+odtwarzanego filmu. Napisy o tym samym czasie (±3 s) i FPS (gdy znany) dostają
+znaczek dopasowania i trafiają na górę listy. Nagłówek okna napisów pokazuje
+tytuł, rok, czas trwania i FPS odtwarzanego filmu.
+
+Instalacja: Dodatki → Instaluj z repozytorium → SC Repository → Napisy →
+**Napisy24.pl (SC)**, w jej ustawieniach wpisz login i hasło napisy24.pl;
+oryginalną Napisy24.pl najlepiej wyłączyć. Kodi przekazuje wtyczkom tylko języki
+z Ustawienia → Odtwarzacz → Język → **Języki pobieranych napisów** – musi tam
+być polski. Napiprojekt szuka tylko po sumie kontrolnej pliku, więc ze
+strumieniami (np. z FanFilm) nic nie znajduje.
+
 ## Budowanie
 
 ```
